@@ -1,0 +1,927 @@
+<!--
+  Theme: Professional, clean, calm, easy-to-use.
+  Minimal distractions, clear structure, readable fonts.
+  Neutral, soothing color palette. Strong alignment and space.
+-->
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<style>
+:root {
+  --main-bg: #fafbfc;
+  --main-surface: #fff;
+  --primary: #2471a3;
+  --primary-tint: #eaf3f8;
+  --primary-dark: #195983;
+  --secondary: #aaa;
+  --success: #469769;
+  --error: #d84c4c;
+  --border: #e4e8ee;
+  --radius: 12px;
+  --radius-lg: 22px;
+  --shadow: 0 1.5px 18px rgba(60,70,110,0.06);
+  --font-main: 'Segoe UI', 'Nunito', Arial, sans-serif;
+  --font-cjk: 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', Arial, sans-serif;
+  --thin-divider: 1px solid #e9ebee;
+}
+
+body, html {
+  background-color: var(--main-bg);
+  font-family: var(--font-main);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  color: #232a34;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding-bottom: max(env(safe-area-inset-bottom), 18px);
+  box-sizing: border-box;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@media (max-width: 600px) {
+  body, html { font-size: 17px; }
+  .main-card { max-width: 99vw; }
+}
+
+.main-card {
+  margin-top: 32px;
+  background: var(--main-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 32px 28px 24px 28px;
+  min-width: 0;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-family: var(--font-cjk);
+  text-align: center;
+  font-weight: 800;
+  color: var(--primary-dark);
+  letter-spacing: .02em;
+  margin: 0 0 8px 0;
+}
+
+.section-subtitle {
+  font-size: 1.08rem;
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 22px;
+  margin-top: 0;
+  letter-spacing: .01em;
+}
+
+.level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.level-box {
+  background: var(--primary-tint);
+  border-radius: var(--radius);
+  border: var(--thin-divider);
+  padding: 18px 18px 11px 18px;
+  box-shadow: 0 1.5px 8px #e8edf71a;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  align-items: flex-start;
+  transition: border 0.14s, box-shadow 0.14s, background 0.14s;
+  position: relative;
+  outline: none;
+}
+.level-box:focus, .level-box:hover {
+  border: 2px solid var(--primary);
+  background: #e4f0f7;
+  box-shadow: 0 4px 18px #cee5f633;
+}
+.level-label {
+  font-size: 1.14rem;
+  font-family: var(--font-cjk);
+  font-weight: bold;
+  color: var(--primary-dark);
+}
+.level-note {
+  font-size: .96rem;
+  color: #42516c;
+  margin-bottom: 4px;
+}
+.level-preview {
+  font-size: 1.7rem;
+  font-family: var(--font-cjk);
+  color: #bfccea;
+  position: absolute;
+  right: 15px;
+  bottom: 13px;
+  opacity: .30;
+  pointer-events: none;
+}
+
+.divider {
+  height: 1px;
+  width: 100%;
+  background: #eef0f2;
+  margin: 28px 0 12px 0;
+}
+
+
+.type-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0 7px 0;
+}
+@media (max-width: 480px) {
+  .type-list { grid-template-columns: 1fr; }
+}
+
+.type-option {
+  border: var(--thin-divider);
+  border-radius: var(--radius);
+  background: #f8fafb;
+  min-height: 64px;
+  padding: 13px 13px 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.06rem;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border .11s, background .11s;
+}
+.type-option:hover, .type-option:focus {
+  background: #ecf7ff;
+  border: 2px solid var(--primary);
+}
+.type-icon {
+  width: 38px;
+  height: 38px;
+  font-size: 1.55rem;
+  border-radius: 10px;
+  background: #e3ebf5;
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-cjk);
+  flex-shrink: 0;
+}
+
+.type-labels {
+  display: flex;
+  flex-direction: column;
+}
+.type-label-main {
+  font-weight: 700;
+  color: #173961;
+  font-size: 1.03rem;
+  margin-bottom: 2px;
+  font-family: var(--font-cjk);
+}
+.type-label-desc {
+  font-size: .96rem;
+  color: #78889b;
+  font-family: inherit;
+}
+
+
+
+.topbar {
+  width: 100%;
+  background: #f8fafc;
+  border-bottom: var(--thin-divider);
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 0;
+  min-height: 57px;
+}
+.topbar-contents {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.back-btn {
+  margin-left: 12px;
+  margin-right: 18px;
+  background: none;
+  border: none;
+  color: var(--secondary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .13s;
+}
+.back-btn:hover, .back-btn:focus { background: #eaeef2; color: var(--primary); }
+.topbar-title {
+  font-size: 1.13rem;
+  color: #195983;
+  font-weight: 700;
+  letter-spacing: .01em;
+  font-family: var(--font-cjk);
+}
+
+.progress-wrap {
+  flex: 1;
+  margin: 0 18px 0 18px;
+}
+.progress-bar-bg {
+  height: 7px;
+  border-radius: 6px;
+  background: #e0e6ea;
+  width: 100%;
+  margin-top: 7px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 7px;
+  background: var(--primary);
+  transition: width 0.22s cubic-bezier(.58,.18,.85,.75);
+}
+
+.q-counter {
+  font-size: 1.02rem;
+  color: #478dc1;
+  text-align: right;
+  font-weight: 700;
+  letter-spacing: .05em;
+  margin-top: 4px;
+}
+
+
+.streak-row {
+  display: flex;
+  align-items: center;
+  background: #f6fafd;
+  margin-top: 18px;
+  padding: 7px 14px;
+  gap: 10px;
+  border-radius: var(--radius);
+  min-height: 42px;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 1.01rem;
+  border: var(--thin-divider);
+}
+.streak-badge {
+  background: #eff3ed;
+  color: #44702b;
+  border-radius: 24px;
+  padding: 3px 13px;
+  font-weight: bold;
+  font-family: var(--font-cjk);
+}
+.streak-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #dde3d1; border: 2px solid #c2dbb2;
+  margin-right: 1px;
+  transition: background 0.1s;
+  box-shadow: 0 0.5px 1.2px #bed3a610;
+  display: inline-block;
+}
+.streak-dot.filled {
+  background: #89bf4e; border-color: #69a128;
+}
+
+.question-box {
+  background: var(--main-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1.5px 8px #dee7f615;
+  margin: 28px 0 0 0;
+  padding: 29px 13px 18px 13px;
+  text-align: center;
+  max-width: 425px;
+  width: 100%;
+  border: var(--thin-divider);
+  box-sizing: border-box;
+}
+
+.hanzi-main {
+  font-size: 2.75rem;
+  font-family: var(--font-cjk);
+  color: #173961;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.audio-btn {
+  border: 1px solid #dae6f1;
+  background: #f5fafd;
+  color: var(--primary-dark);
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 16px;
+  padding: 6px 17px;
+  margin-bottom: 8px;
+  margin-top: 2px;
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border 0.13s;
+  outline: none;
+  box-shadow: 0 0.5px 3px #e7ecef14;
+}
+.audio-btn:hover, .audio-btn:active {
+  background: #edf5fc;
+  border-color: var(--primary);
+}
+
+.audio-wave {
+  display: flex; gap: 2px; align-items: flex-end;
+  height: 14px;
+  margin-right: 3px;
+}
+.audio-wave span {
+  display: block; width: 3px; border-radius: 3px;
+  background: var(--primary); animation: wave 0.99s linear infinite;
+}
+.audio-wave span:nth-child(1) { height: 6px; animation-delay: 0s; }
+.audio-wave span:nth-child(2) { height: 11px; animation-delay: 0.11s; }
+.audio-wave span:nth-child(3) { height: 8px; animation-delay: 0.19s; }
+.audio-wave span:nth-child(4) { height: 4px; animation-delay: 0.27s; }
+@keyframes wave {0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.38)}}
+.audio-wave.paused span { animation-play-state: paused; background:#b7cbe1; }
+
+.q-prompt {
+  font-size: 1.15rem;
+  color: #1d557a;
+  font-weight: 650;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.pinyin-hint {
+  font-size: 1.02rem;
+  color: #42725e;
+  font-style: italic;
+  min-height: 22px;
+  margin-top: 6px;
+  opacity: 0;
+  background: #eef8f0;
+  border-radius: 8px;
+  padding: 3px 9px 2.5px 9px;
+  display: inline-block;
+  box-shadow: 0 0.5px 2px #548b5020;
+  transition: opacity 0.22s;
+}
+.pinyin-hint.shown { opacity: 1; }
+
+.hint-btn {
+  font-size: 1.03rem;
+  color: #2578b3;
+  background: #f4faff;
+  border: 1px dashed #bacad6;
+  margin-top: 4px;
+  cursor: pointer;
+  padding: 3px 12px;
+  border-radius: 6px;
+  font-weight: 650;
+  letter-spacing: .01em;
+  box-shadow: 0 0.5px 4px #bdbee610;
+  margin-left: 4px;
+  transition: background 0.13s, color 0.13s;
+}
+.hint-btn:active, .hint-btn:hover {color:#196193; background:#e0f2ff;}
+
+
+/* MCQ Options */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 530px;
+  margin: 0 auto;
+  padding: 16px 0 12px 0;
+}
+
+.option-btn {
+  border: 1.5px solid #e3e8ee;
+  border-radius: var(--radius);
+  background: #f7fbfd;
+  text-align: left;
+  min-height: 46px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: #25375a;
+  box-shadow: none;
+  transition: box-shadow .11s, background .13s, border .11s;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  padding: 12.5px 12px 12.5px 15px;
+}
+.option-btn:hover, .option-btn:focus {
+  background: #eaf0fd;
+  border: 2px solid var(--primary);
+}
+
+.option-letter {
+  display: inline-flex;
+  width: 25px; height: 25px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eaf0f8;
+  font-size: .98rem;
+  font-weight: 800;
+  color: #4388c8;
+  margin-right: 3.5px;
+}
+
+.option-en { font-size: 1.01rem; font-weight: 700; color: #25375a; }
+.option-sub { font-size: 0.91rem; color: #7cb7ad; margin-left: 7px; font-style: italic; }
+
+.option-btn.correct {
+  background: #e6f8ed;
+  border: 2px solid var(--success);
+  color: #246a3f;
+}
+.option-btn.correct .option-letter {
+  background: #469769; color: #fff;
+}
+.option-btn.correct .option-en { color: #246a3f; }
+.option-btn.wrong {
+  background: #faeaea;
+  border: 2px solid #d84c4c;
+  color: #bb3d3d;
+}
+.option-btn.wrong .option-letter { background: #d84c4c; color: #fff;}
+.option-btn.wrong .option-en { color: #bb3d3d; }
+.option-btn.answered { pointer-events: none; opacity:.87;}
+
+.feedback-row {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  background: #fafdfe;
+  border-top: var(--thin-divider);
+  margin: 0 auto 0 auto;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 420px;
+  padding: 13px 10px 13px 12px;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 0.5px 9px #eaeafc15;
+  min-height: 38px;
+}
+.feedback-row.show { display: flex; }
+.feedback-icon {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 900;
+}
+.feedback-icon.ok { background: #eaf9e6; color: var(--success);}
+.feedback-icon.no { background: #f6dbdb; color: #d84c4c;}
+.feedback-text { flex: 1; font-size: 1.03rem;}
+.feedback-text strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: var(--font-main);
+}
+.feedback-text p { font-size: 0.98rem; color: #7482a3; margin-top: 0.5px; }
+.next-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 9px 19px;
+  font-size: 1.04rem;
+  font-weight: bold;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: background .15s;
+  outline: none;
+  box-shadow: 0 0.5px #ecfafd;
+  letter-spacing: 0.02em;
+}
+.next-btn:hover, .next-btn:focus { background: var(--primary-dark); }
+
+.results-wrap {
+  background: var(--main-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 32px 20px 16px 20px;
+  max-width: 420px;
+  margin-top: 38px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.results-hanzi {
+  font-size: 2.05rem;
+  font-family: var(--font-cjk);
+  color: #e7b20b;
+  margin-bottom: 2px;
+  margin-top: 0;
+}
+
+.results-wrap h2 {
+  font-size: 1.21rem;
+  font-weight: 800;
+  color: #24247a;
+  margin-bottom: 6px;
+  font-family: var(--font-cjk);
+}
+.results-wrap p {
+  font-size: 1.01rem;
+  color: #6a6e80;
+  margin-bottom: 16px;
+}
+
+.score-ring-wrap {
+  position: relative;
+  width: 90px; height: 90px; margin: 0 auto 16px;
+}
+.score-ring-wrap svg {
+  position: absolute; top: 0; left: 0;
+}
+.score-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.score-num {
+  font-size: 1.33rem; font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+.score-label { font-size: .97rem; color: #7484A6; margin-top: 1px; }
+
+.stats-row {
+  display: flex; gap: 8px; justify-content: center; margin-bottom: 9px;
+}
+.stat-pill {
+  padding: 5px 9px; border-radius: 14px;
+  background: #f8f9fd;
+  text-align: center;
+  font-size: .98rem;
+  box-shadow: 0 1px 4px #e6eefd15;
+  border: 1.2px solid #e8eaf4;
+  min-width: 67px;
+}
+.stat-pill strong {
+  display: block;
+  font-size: 1.05rem; font-weight: bold; color: #2f385e;
+  margin-bottom: .5px;
+}
+.stat-pill span { font-size: .93rem; color: #b0b6d8; }
+.restart-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--primary-dark);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 18px;
+  font-size: 1.04rem; font-weight: 680; cursor: pointer;
+  transition: background 0.13s;
+}
+.restart-btn:active, .restart-btn:hover { background: var(--primary); color: #fff; }
+
+@media (max-width: 600px) {
+  .main-card, .results-wrap, .question-box { max-width: 99vw; }
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Noto+Sans+SC:wght@700&display=swap" rel="stylesheet">
+
+<!-- LEVEL SELECT -->
+<div id="s-level" class="screen active">
+  <div class="main-card">
+    <div class="section-title">中英早学 · English & Chinese</div>
+    <div class="section-subtitle">Choose your level  ·  选择难度</div>
+    <div class="level-list">
+      <div class="level-box" tabindex="0" onclick="selectLevel('newbie', '#2471a3')" aria-label="Newbie - HSK 1 Basics">
+        <span class="level-label">Newbie 新手</span>
+        <span class="level-note">HSK 1 Basics · Pinyin, tones <span style="color:#aaa;">汉语基础, 拼音</span></span>
+        <span class="level-preview">你好</span>
+      </div>
+      <div class="level-box" tabindex="0" onclick="selectLevel('elementary', '#469769')" aria-label="Elementary - Daily Life">
+        <span class="level-label">Elementary 初级</span>
+        <span class="level-note">Daily Life · Numbers, food <span style="color:#aaa;">日常, 食物</span></span>
+        <span class="level-preview">吃饭</span>
+      </div>
+      <div class="level-box" tabindex="0" onclick="selectLevel('intermediate', '#e7b20b')" aria-label="Intermediate - Grammar and Sentences">
+        <span class="level-label">Intermediate 中级</span>
+        <span class="level-note">Grammar & Sentences <span style="color:#aaa;">语法句型</span></span>
+        <span class="level-preview">学习</span>
+      </div>
+      <div class="level-box" tabindex="0" onclick="selectLevel('advanced', '#d84c4c')" aria-label="Advanced - Native Contexts">
+        <span class="level-label">Advanced 高级</span>
+        <span class="level-note">Native Contexts  <span style="color:#aaa;">原生态表达</span></span>
+        <span class="level-preview">成语</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ TYPE SELECT -->
+<div id="s-type" class="screen">
+  <div class="main-card">
+    <div class="topbar">
+      <button class="back-btn" aria-label="Back" onclick="goBack('s-level')">&#8592;</button>
+      <div class="topbar-title" id="type-level-title">Newbie 新手 · HSK 1</div>
+      <span style="width:38px"></span>
+    </div>
+    <div class="divider"></div>
+    <div class="type-list">
+      <div class="type-option" onclick="startQuiz('mcq')" tabindex="0" aria-label="Character recognition">
+        <span class="type-icon">汉</span>
+        <div class="type-labels"><span class="type-label-main">Recognition 认字</span>
+        <span class="type-label-desc">汉字→English</span></div>
+      </div>
+      <div class="type-option" onclick="startQuiz('audio')" tabindex="0" aria-label="Listening & tones">
+        <span class="type-icon">🔊</span>
+        <div class="type-labels"><span class="type-label-main">Listening 听力</span><span class="type-label-desc">听→选汉字</span></div>
+      </div>
+      <div class="type-option" onclick="startQuiz('match')" tabindex="0" aria-label="Match pairs">
+        <span class="type-icon">🔗</span>
+        <div class="type-labels"><span class="type-label-main">Match 配对</span><span class="type-label-desc">汉字 ↔ 英文</span></div>
+      </div>
+      <div class="type-option" onclick="startQuiz('fill')" tabindex="0" aria-label="Fill in the blank">
+        <span class="type-icon">_</span>
+        <div class="type-labels"><span class="type-label-main">Blank 填空</span><span class="type-label-desc">选正确词语</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="s-quiz" class="screen">
+  <div class="main-card">
+    <div class="topbar">
+      <button class="back-btn" aria-label="Exit quiz" onclick="goBack('s-type')">&times;</button>
+      <div class="topbar-title"></div>
+      <span style="width:38px"></span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+      <div class="q-counter" id="q-counter">0 / 8</div>
+    </div>
+    <div class="streak-row" style="margin-top:17px;">
+      <div class="streak-badge"><span>🔥</span> <span id="streak-num">0 streak 连对0题</span></div>
+      <div class="streak-dots" id="streak-dots"></div>
+    </div>
+    <div class="question-box">
+      <div class="hanzi-main" id="q-hanzi">你好</div>
+      <button class="audio-btn" id="audio-btn" onclick="toggleAudio()" aria-label="Play audio">
+        <div class="audio-wave paused" id="audio-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        Listen 听
+      </button>
+      <div class="q-prompt" id="q-prompt">
+        What is the English meaning? 英文意思？
+      </div>
+      <div class="pinyin-hint" id="pinyin-hint"></div>
+      <button class="hint-btn" id="hint-btn" onclick="showHint()">拼音提示 Pinyin hint</button>
+    </div>
+    <div class="options-list" id="options-grid"></div>
+    <div class="feedback-row" id="feedback-row" aria-live="polite">
+      <div class="feedback-icon" id="fb-icon"></div>
+      <div class="feedback-text"><strong id="fb-title"></strong><p id="fb-desc"></p></div>
+      <button class="next-btn" onclick="nextQuestion()">Next 下一个</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="s-results" class="screen">
+  <div class="results-wrap">
+    <div class="results-hanzi" id="results-emoji">🏆</div>
+    <h2 id="results-title">完成！All done!</h2>
+    <p id="results-sub">Your quiz is complete. 学习结束！</p>
+    <div class="score-ring-wrap">
+      <svg width="90" height="90" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#F6F8FD" stroke-width="12"/>
+        <circle id="score-arc" cx="60" cy="60" r="50" fill="none" stroke="#2471a3" stroke-width="12"
+          stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+          transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 1s cubic-bezier(.64,.01,.32,1)"/>
+      </svg>
+      <div class="score-center">
+        <div class="score-num" id="score-pct">0%</div>
+        <div class="score-label">分数 Score</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill"><strong id="stat-correct">0</strong><span>对 Correct</span></div>
+      <div class="stat-pill"><strong id="stat-wrong">0</strong><span>错 Wrong</span></div>
+      <div class="stat-pill"><strong id="stat-streak">0</strong><span>连对 Streak</span></div>
+    </div>
+    <button class="restart-btn" onclick="restart()"><span aria-hidden="true">🔄</span> Again 再来一次</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { hanzi:'你好', pinyin:'nǐ hǎo', answer:'Hello', options:['Hello','Goodbye','Thank you','Sorry'], mnemonic:'你(nǐ)=you, 好(hǎo)=good →“You good”=Hello! 你好！' },
+  { hanzi:'谢谢', pinyin:'xiè xie', answer:'Thank you', options:['Please','Thank you','Yes','No'], mnemonic:'Double 谢=extra gratitude! 谢谢！' },
+  { hanzi:'再见', pinyin:'zài jiàn', answer:'Goodbye', options:['Good morning','Goodbye','See you soon','Good night'], mnemonic:'再(zài)=again, 见(jiàn)=see →“See again”=Bye!' },
+  { hanzi:'朋友', pinyin:'péng you', answer:'Friend', options:['Family','Teacher','Friend','Colleague'], mnemonic:'朋 has two 月(moon) — two people under the moon! 朋友=Friend.' },
+  { hanzi:'学习', pinyin:'xué xí', answer:'To study', options:['To eat','To study','To sleep','To play'], mnemonic:'学(xué)=learn, 习(xí)=practice →学习=study.' },
+  { hanzi:'吃饭', pinyin:'chī fàn', answer:'To eat', options:['To drink','To cook','To eat','To buy'], mnemonic:'吃(chī)=eat, 饭(fàn)=meal. 吃饭: Eat.' },
+  { hanzi:'喜欢', pinyin:'xǐ huān', answer:'To like', options:['To love','To hate','To like','To want'], mnemonic:'喜 joyful, 欢 happy. 喜欢=like.' },
+  { hanzi:'工作', pinyin:'gōng zuò', answer:'Work', options:['Home','School','Work','Hospital'], mnemonic:'工=work, 作=do. 工作=work.' },
+];
+
+let currentLevel = 'newbie', currentLevelColor = '#2471a3';
+let currentQ = 0, score = 0, streak = 0, bestStreak = 0, wrongCount = 0;
+let quizType = 'mcq', audioPlaying = false, hintShown = false;
+let answered = false;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goBack(id) { showScreen(id); }
+
+function selectLevel(level, color) {
+  currentLevel = level;
+  currentLevelColor = color;
+  const names = {
+    newbie:'Newbie 新手 · HSK 1',
+    elementary:'Elementary 初级 · Daily Life',
+    intermediate:'Intermediate 中级 · Grammar',
+    advanced:'Advanced 高级 · Native'
+  };
+  document.getElementById('type-level-title').textContent = names[level];
+  document.getElementById('prog-fill').style.background = color;
+  document.getElementById('score-arc').style.stroke = color;
+  showScreen('s-type');
+}
+
+function startQuiz(type) {
+  quizType = type;
+  currentQ = 0; score = 0; streak = 0; bestStreak = 0; wrongCount = 0;
+  answered = false;
+  document.getElementById('feedback-row').classList.remove('show');
+  renderQuestion();
+  showScreen('s-quiz');
+}
+
+function renderQuestion() {
+  answered = false;
+  hintShown = false;
+  audioPlaying = false;
+  const q = questions[currentQ];
+  document.getElementById('q-hanzi').textContent = q.hanzi;
+  document.getElementById('pinyin-hint').textContent = q.pinyin;
+  document.getElementById('pinyin-hint').classList.remove('shown');
+  document.getElementById('audio-wave').classList.add('paused');
+  document.getElementById('hint-btn').style.display = '';
+  document.getElementById('feedback-row').classList.remove('show');
+
+  const total = questions.length;
+  document.getElementById('prog-fill').style.width = (currentQ / total * 100) + '%';
+  document.getElementById('q-counter').textContent = (currentQ+1) + ' / ' + total;
+
+  updateStreakDots();
+
+  if (quizType === 'audio') {
+    document.getElementById('q-hanzi').style.fontSize = '1.45rem';
+    document.getElementById('q-hanzi').style.letterSpacing = '2px';
+    document.getElementById('q-prompt').textContent = '选择正确的汉字 Choose matching Hanzi';
+    document.getElementById('audio-btn').style.display = 'inline-flex';
+  } else {
+    document.getElementById('q-hanzi').style.fontSize = '2.75rem';
+    document.getElementById('q-hanzi').style.letterSpacing = '1.5px';
+    document.getElementById('q-prompt').textContent = quizType === 'fill'
+      ? '翻译正确单词 Pick the right word'
+      : '英文意思？What does it mean?';
+    document.getElementById('audio-btn').style.display = 'inline-flex';
+  }
+
+  // MCQ
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  grid.className = 'options-list';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.setAttribute('tabindex', 0);
+    btn.innerHTML =
+      `<span class="option-letter">${letters[i]}</span>`
+      + `<span class="option-en">${opt}</span>`
+      + `<span class="option-sub">${getPinyin(opt, q)}</span>`;
+    btn.onclick = () => checkAnswer(opt, btn, q);
+    grid.appendChild(btn);
+  });
+}
+
+function getPinyin(opt, q) {
+  const map = { 'Hello':'nǐ hǎo','Goodbye':'zài jiàn','Thank you':'xiè xie','Sorry':'duì bu qǐ',
+    'Please':'qǐng','Yes':'shì','No':'bù','Good morning':'zǎo shàng hǎo','See you soon':'huí tóu jiàn',
+    'Good night':'wǎn ān','Family':'jiā rén','Teacher':'lǎo shī','Friend':'péng you','Colleague':'tóng shì',
+    'To eat':'chī fàn','To study':'xué xí','To sleep':'shuì jiào','To play':'wán','To drink':'hē',
+    'To cook':'zuò fàn','To buy':'mǎi','Home':'jiā','School':'xué xiào','Work':'gōng zuò','Hospital':'yī yuàn',
+    'To love':'ài','To hate':'tǎo yàn','To like':'xǐ huān','To want':'xiǎng','Love':'ài','Labor':'láo dòng' };
+  return map[opt] || '–';
+}
+
+function checkAnswer(selected, btn, q) {
+  if (answered) return;
+  answered = true;
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.classList.add('answered'));
+  if (selected === q.answer) {
+    btn.classList.add('correct');
+    score++; streak++;
+    if (streak > bestStreak) bestStreak = streak;
+    showFeedback(true, '✔ 正确 Correct!', q.mnemonic);
+  } else {
+    btn.classList.add('wrong');
+    streak = 0; wrongCount++;
+    allBtns.forEach(b => { if (b.querySelector('.option-en')?.textContent === q.answer) b.classList.add('correct'); });
+    showFeedback(false, '✘ 错误 Wrong!', 'Answer: '+q.answer+' · '+q.pinyin);
+  }
+  document.getElementById('streak-num').textContent = streak + ' streak 连对'+streak+'题';
+  updateStreakDots();
+}
+
+function showFeedback(ok, title, desc) {
+  const row = document.getElementById('feedback-row');
+  const icon = document.getElementById('fb-icon');
+  row.classList.add('show');
+  icon.className = 'feedback-icon ' + (ok ? 'ok' : 'no');
+  icon.textContent = ok ? '✓' : '✗';
+  document.getElementById('fb-title').textContent = title;
+  document.getElementById('fb-desc').textContent = desc;
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) { showResults(); return; }
+  renderQuestion();
+}
+
+function updateStreakDots() {
+  const dots = document.getElementById('streak-dots');
+  dots.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement('span');
+    d.className = 'streak-dot' + (i < streak ? ' filled' : '');
+    dots.appendChild(d);
+  }
+}
+
+function toggleAudio() {
+  audioPlaying = !audioPlaying;
+  document.getElementById('audio-wave').classList.toggle('paused', !audioPlaying);
+  if (audioPlaying) { setTimeout(() => { audioPlaying = false; document.getElementById('audio-wave').classList.add('paused'); }, 1800); }
+}
+
+function showHint() {
+  hintShown = true;
+  document.getElementById('pinyin-hint').classList.add('shown');
+  document.getElementById('hint-btn').style.display = 'none';
+}
+
+function showResults() {
+  const pct = Math.round(score / questions.length * 100);
+  const offset = 314 - (314 * pct / 100);
+  document.getElementById('score-arc').style.strokeDashoffset = offset;
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('stat-correct').textContent = score;
+  document.getElementById('stat-wrong').textContent = wrongCount;
+  document.getElementById('stat-streak').textContent = bestStreak;
+
+  // Emojis and messages
+  const emojis = pct >= 90 ? '🌟' : pct >= 70 ? '🥈' : pct >= 50 ? '💡' : '💪';
+  const titles = pct >= 90 ? '棒极了 Great!' : pct >= 70 ? '做得好 Good job!' : pct >= 50 ? '继续努力 Keep going!' : '再接再厉 Try again!';
+  document.getElementById('results-emoji').textContent = emojis;
+  document.getElementById('results-title').textContent = titles;
+  document.getElementById('results-sub').textContent = `你答对了 ${score} / ${questions.length} (${pct}%)`;
+  showScreen('s-results');
+  setTimeout(() => { document.getElementById('score-arc').style.strokeDashoffset = offset; }, 120);
+}
+
+function restart() { showScreen('s-level'); }
+
+</script>
